@@ -45,16 +45,20 @@ test("required media assets exist", async () => {
 });
 
 test("portfolio source no longer references starter skeleton or vinext output", async () => {
-  const [page, about, layout, packageJson] = await Promise.all([
+  const [page, about, layout, media, packageJson] = await Promise.all([
     readFile(new URL("app/page.tsx", root), "utf8"),
     readFile(new URL("app/about/page.tsx", root), "utf8"),
     readFile(new URL("app/layout.tsx", root), "utf8"),
+    readFile(new URL("app/components/ProjectMedia.tsx", root), "utf8"),
     readFile(new URL("package.json", root), "utf8"),
   ]);
 
   assert.match(page, /Selected projects|project-grid|ProjectMedia/);
   assert.match(about, /about\.headline|about-copy/);
   assert.match(layout, /MouseField/);
+  assert.match(media, /loading="lazy"/);
+  assert.match(media, /onError/);
+  assert.match(media, /Loading preview/);
   assert.doesNotMatch(page, /_sites-preview|SkeletonPreview|react-loading-skeleton/);
   assert.doesNotMatch(layout, /codex-preview|Starter Project|Your site is taking shape/);
   assert.doesNotMatch(packageJson, /react-loading-skeleton|vinext build|vinext dev|vinext start/);

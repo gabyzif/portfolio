@@ -58,33 +58,28 @@ body::before {
 .mouse-field {
   background:
     radial-gradient(
-      circle 190px at var(--cursor-x) var(--cursor-y),
-      rgba(17, 17, 17, 0.08),
-      rgba(17, 17, 17, 0.025) 36%,
-      transparent 72%
-    ),
-    linear-gradient(
-      rgba(17, 17, 17, 0.12) 2px,
-      transparent 2px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(17, 17, 17, 0.12) 2px,
-      transparent 2px
+      circle,
+      rgba(17, 17, 17, 0.1),
+      rgba(17, 17, 17, 0.035) 34%,
+      transparent 68%
     );
-  background-size: 100% 100%, 56px 56px, 56px 56px;
-  clip-path: circle(0 at var(--cursor-x) var(--cursor-y));
-  inset: 0;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  border-radius: 999px;
+  height: 180px;
+  left: var(--cursor-x);
   opacity: 0;
   pointer-events: none;
   position: fixed;
-  transition: opacity 180ms ease, clip-path 180ms ease;
+  top: var(--cursor-y);
+  transform: translate(-50%, -50%) scale(0.72);
+  transition: opacity 160ms ease, transform 160ms ease;
+  width: 180px;
   z-index: 0;
 }
 
 html[data-pointer="active"] .mouse-field {
-  clip-path: circle(190px at var(--cursor-x) var(--cursor-y));
-  opacity: 1;
+  opacity: 0.72;
+  transform: translate(-50%, -50%) scale(1);
 }
 
 a {
@@ -168,7 +163,7 @@ button:focus-visible {
 .hero {
   border-bottom: 1px solid var(--rule);
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(220px, 0.85fr);
+  grid-template-columns: minmax(0, 0.98fr) minmax(230px, 0.42fr);
   min-height: clamp(220px, 34vh, 420px);
 }
 
@@ -188,11 +183,11 @@ button:focus-visible {
 
 .hero h1,
 .about-hero h1 {
-  font-size: clamp(3.2rem, 8.2vw, 9.8rem);
+  font-size: clamp(3.2rem, 7.35vw, 8.8rem);
   font-weight: 500;
   line-height: 0.88;
   margin: 0;
-  max-width: 9.5ch;
+  max-width: 8.7ch;
   text-wrap: balance;
   text-transform: uppercase;
 }
@@ -269,12 +264,29 @@ button:focus-visible {
   overflow: hidden;
 }
 
+.media-frame {
+  display: grid;
+  height: 100%;
+  position: relative;
+}
+
+.media-frame > * {
+  grid-area: 1 / 1;
+}
+
 .project-media video,
 .project-media img {
   display: block;
   height: 100%;
   object-fit: cover;
+  opacity: 0;
+  transition: opacity 220ms ease;
   width: 100%;
+}
+
+.media-frame.is-loaded video,
+.media-frame.is-loaded img {
+  opacity: 1;
 }
 
 .media-placeholder {
@@ -285,6 +297,25 @@ button:focus-visible {
   justify-items: center;
   min-height: 220px;
   text-align: center;
+}
+
+.media-loading {
+  background:
+    linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent),
+    linear-gradient(rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+    #eeece4;
+  background-size: 180% 100%, 32px 32px, 32px 32px, 100% 100%;
+  opacity: 1;
+  transition: opacity 220ms ease;
+}
+
+.media-frame.is-loaded .media-loading {
+  opacity: 0;
+}
+
+.media-frame.is-error .media-loading {
+  opacity: 1;
 }
 
 .media-placeholder span {

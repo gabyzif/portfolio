@@ -1,3 +1,4 @@
+import { ProjectMedia } from "./components/ProjectMedia";
 import portfolio from "./data/portfolio.json";
 
 export default function Home() {
@@ -70,8 +71,6 @@ export default function Home() {
   );
 }
 
-type Project = (typeof portfolio.projects)[number];
-
 function SiteHeader() {
   return (
     <header className="site-header">
@@ -86,35 +85,6 @@ function SiteHeader() {
         ))}
       </nav>
     </header>
-  );
-}
-
-function ProjectMedia({ project }: { project: Project }) {
-  if (project.media.type === "video" && project.media.src) {
-    return (
-      <video
-        aria-label={project.media.alt}
-        autoPlay
-        loop
-        muted
-        playsInline
-        preload="metadata"
-      >
-        <source src={project.media.src} />
-        {project.media.alt}
-      </video>
-    );
-  }
-
-  if (project.media.type === "image" && project.media.src) {
-    return <img src={project.media.src} alt={project.media.alt} />;
-  }
-
-  return (
-    <div className="media-placeholder" role="img" aria-label={project.media.alt}>
-      <span>{project.number}</span>
-      <strong>{project.name}</strong>
-    </div>
   );
 }
 
