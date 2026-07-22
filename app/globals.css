@@ -13,6 +13,8 @@
   --accent-black: #111111;
   --cursor-x: 50vw;
   --cursor-y: 50vh;
+  --font-geist-sans: "Helvetica Neue", Arial, sans-serif;
+  --font-geist-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
 }
 
 @theme inline {

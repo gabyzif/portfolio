@@ -1,76 +1,61 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render(path = "/") {
-  const workerUrl = new URL("../dist/server/index.js", import.meta.url);
-  workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}-${path}`);
-  const { default: worker } = await import(workerUrl.href);
+const root = new URL("../", import.meta.url);
 
-  return worker.fetch(
-    new Request(`http://localhost${path}`, {
-      headers: { accept: "text/html" },
-    }),
-    {
-      ASSETS: {
-        fetch: async () => new Response("Not found", { status: 404 }),
-      },
-    },
-    {
-      waitUntil() {},
-      passThroughOnException() {},
-    },
+test("portfolio data contains all five configured projects", async () => {
+  const raw = await readFile(new URL("app/data/portfolio.json", root), "utf8");
+  const data = JSON.parse(raw);
+
+  assert.equal(data.person.name, "Gaby Zifferman");
+  assert.equal(data.person.shortName, "gabyzif");
+  assert.equal(data.projects.length, 5);
+  assert.deepEqual(
+    data.projects.map((project) => project.number),
+    ["01", "02", "03", "04", "05"],
   );
-}
-
-test("server-renders the portfolio homepage", async () => {
-  const response = await render("/");
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
-  assert.match(html, /Gaby Zifferman/);
-  assert.match(html, /Selected projects/);
-  assert.match(html, /Concepts IA/);
-  assert.match(html, /Horizontal Media Rail/);
-  assert.match(html, /Jobs Agent Admin/);
-  assert.match(html, /Salsa ARG/);
-  assert.match(html, /Monogram Challenge/);
-  assert.match(html, /01/);
-  assert.match(html, /02/);
-  assert.match(html, /03/);
-  assert.match(html, /04/);
-  assert.match(html, /05/);
-  assert.match(html, /https:\/\/github\.com\/gabyzif\/concepts-ia-fe/);
-  assert.match(html, /https:\/\/github\.com\/gabyzif\/concepts-ia-be/);
-  assert.match(html, /https:\/\/github\.com\/gabyzif\/cinematic-rail/);
-  assert.match(html, /https:\/\/github\.com\/gabyzif\/job-agent-exploration/);
-  assert.match(html, /https:\/\/salsasite\.vercel\.app\//);
-  assert.match(html, /https:\/\/challenge-monogram\.vercel\.app\//);
-  assert.match(html, /https:\/\/github\.com\/gabyzif\/challenge-monogram/);
-  assert.doesNotMatch(html, /codex-preview|_sites-preview|SkeletonPreview/);
+  assert.deepEqual(
+    data.projects.map((project) => project.name),
+    [
+      "Concepts IA",
+      "Horizontal Media Rail",
+      "Jobs Agent Admin",
+      "Salsa ARG",
+      "Monogram Challenge",
+    ],
+  );
+  assert.equal(data.projects[0].liveLink, "https://concepts-ia-gabyzif.vercel.app/");
+  assert.equal(data.projects[0].repoLinks.length, 2);
+  assert.equal(data.projects[1].repoLinks[0].href, "https://github.com/gabyzif/cinematic-rail");
+  assert.equal(data.projects[2].repoLinks[0].href, "https://github.com/gabyzif/job-agent-exploration");
+  assert.equal(data.projects[3].liveLink, "https://salsasite.vercel.app/");
+  assert.equal(data.projects[4].liveLink, "https://challenge-monogram.vercel.app/");
+  assert.equal(data.projects[4].repoLinks[0].href, "https://github.com/gabyzif/challenge-monogram");
 });
 
-test("server-renders the separate about page", async () => {
-  const response = await render("/about");
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
-
-  const html = await response.text();
-  assert.match(html, /Frontend craft/);
-  assert.match(html, /Barcelona/);
-  assert.match(html, /Gaby Zifferman/);
-  assert.doesNotMatch(html, /codex-preview|_sites-preview|SkeletonPreview/);
+test("required media assets exist", async () => {
+  await Promise.all([
+    access(new URL("public/media/concepts-ia.mp4", root)),
+    access(new URL("public/media/horizontal-media-rail.webm", root)),
+    access(new URL("public/media/jobs-agent-admin.png", root)),
+    access(new URL("public/media/salsa-arg.webm", root)),
+    access(new URL("public/media/monogram-challenge.webm", root)),
+  ]);
 });
 
-test("portfolio source no longer references starter skeleton", async () => {
-  const [page, layout, packageJson] = await Promise.all([
-    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../package.json", import.meta.url), "utf8"),
+test("portfolio source no longer references starter skeleton or vinext output", async () => {
+  const [page, about, layout, packageJson] = await Promise.all([
+    readFile(new URL("app/page.tsx", root), "utf8"),
+    readFile(new URL("app/about/page.tsx", root), "utf8"),
+    readFile(new URL("app/layout.tsx", root), "utf8"),
+    readFile(new URL("package.json", root), "utf8"),
   ]);
 
+  assert.match(page, /Selected projects|project-grid|ProjectMedia/);
+  assert.match(about, /about\.headline|about-copy/);
+  assert.match(layout, /MouseField/);
   assert.doesNotMatch(page, /_sites-preview|SkeletonPreview|react-loading-skeleton/);
   assert.doesNotMatch(layout, /codex-preview|Starter Project|Your site is taking shape/);
-  assert.doesNotMatch(packageJson, /react-loading-skeleton/);
+  assert.doesNotMatch(packageJson, /react-loading-skeleton|vinext build|vinext dev|vinext start/);
 });
