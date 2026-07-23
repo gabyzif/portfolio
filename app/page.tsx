@@ -11,6 +11,14 @@ export default function Home() {
           <h1 id="home-title">{portfolio.person.name}</h1>
         </div>
         <div className="hero-meta" aria-label="Profile summary">
+          <figure className="hero-portrait">
+            <img
+              alt={portfolio.person.portrait.alt}
+              decoding="async"
+              loading="lazy"
+              src={portfolio.person.portrait.src}
+            />
+          </figure>
           {portfolio.person.roles.map((role) => (
             <span key={role}>{role}</span>
           ))}

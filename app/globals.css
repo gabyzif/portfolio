@@ -58,27 +58,29 @@ body::before {
 .mouse-field {
   background:
     radial-gradient(
-      circle,
-      rgba(17, 17, 17, 0.1),
-      rgba(17, 17, 17, 0.035) 34%,
-      transparent 68%
-    );
-  border: 1px solid rgba(17, 17, 17, 0.12);
-  border-radius: 999px;
-  height: 180px;
+      circle 210px,
+      rgba(251, 250, 247, 0) 0 54%,
+      rgba(251, 250, 247, 0.92) 76%,
+      rgba(251, 250, 247, 1) 100%
+    ),
+    linear-gradient(rgba(17, 17, 17, 0.14) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.14) 2px, transparent 2px);
+  background-position: center, 0 0, 0 0;
+  background-size: 100% 100%, 42px 42px, 42px 42px;
+  height: 360px;
   left: var(--cursor-x);
   opacity: 0;
   pointer-events: none;
   position: fixed;
   top: var(--cursor-y);
-  transform: translate(-50%, -50%) scale(0.72);
+  transform: translate(-50%, -50%) scale(0.88);
   transition: opacity 160ms ease, transform 160ms ease;
-  width: 180px;
+  width: 360px;
   z-index: 0;
 }
 
 html[data-pointer="active"] .mouse-field {
-  opacity: 0.72;
+  opacity: 0.62;
   transform: translate(-50%, -50%) scale(1);
 }
 
@@ -183,7 +185,7 @@ button:focus-visible {
 
 .hero h1,
 .about-hero h1 {
-  font-size: clamp(3.2rem, 7.35vw, 8.8rem);
+  font-size: clamp(2.9rem, 6.6vw, 7.8rem);
   font-weight: 500;
   line-height: 0.88;
   margin: 0;
@@ -200,15 +202,48 @@ button:focus-visible {
   padding-left: clamp(20px, 4vw, 58px);
 }
 
+.hero-portrait {
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--rule-strong);
+  margin: 0 0 clamp(18px, 3vw, 32px);
+  max-width: 170px;
+  overflow: hidden;
+}
+
+.hero-portrait img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
 .intro-section {
   padding: clamp(48px, 8vw, 120px) 0 clamp(58px, 9vw, 140px);
 }
 
 .intro-section p {
-  font-size: clamp(1.7rem, 4.2vw, 4.6rem);
-  line-height: 1.02;
+  font-size: clamp(1.2rem, 2.35vw, 2.45rem);
+  line-height: 1.14;
   margin: 0;
-  max-width: 980px;
+  max-width: 860px;
+}
+
+.about-portrait {
+  border: 1px solid var(--rule-strong);
+  margin: 0;
+  overflow: hidden;
+}
+
+.about-portrait img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.about-portrait {
+  aspect-ratio: 1;
+  margin-bottom: 24px;
 }
 
 .section-heading {
@@ -284,9 +319,17 @@ button:focus-visible {
   width: 100%;
 }
 
+.project-media .media-poster {
+  opacity: 1;
+}
+
 .media-frame.is-loaded video,
 .media-frame.is-loaded img {
   opacity: 1;
+}
+
+.media-frame.is-loaded .media-poster {
+  opacity: 0;
 }
 
 .media-placeholder {
@@ -306,7 +349,7 @@ button:focus-visible {
     linear-gradient(90deg, rgba(17, 17, 17, 0.055) 1px, transparent 1px),
     #eeece4;
   background-size: 180% 100%, 32px 32px, 32px 32px, 100% 100%;
-  opacity: 1;
+  opacity: 0.78;
   transition: opacity 220ms ease;
 }
 
@@ -456,8 +499,8 @@ button:focus-visible {
 }
 
 .about-copy p {
-  font-size: clamp(1.32rem, 3vw, 3rem);
-  line-height: 1.08;
+  font-size: clamp(1.1rem, 2.2vw, 2.25rem);
+  line-height: 1.16;
   margin: 0;
 }
 
@@ -517,6 +560,10 @@ button:focus-visible {
     line-height: 1.08;
   }
 
+  .hero-portrait {
+    max-width: 140px;
+  }
+
   .project-grid {
     display: flex;
     flex-direction: column;
@@ -538,7 +585,7 @@ button:focus-visible {
 
   .hero h1,
   .about-hero h1 {
-    font-size: clamp(2.6rem, 15vw, 5.2rem);
+    font-size: clamp(2.25rem, 13vw, 4.6rem);
     line-height: 0.94;
     max-width: 100%;
   }

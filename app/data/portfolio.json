@@ -2,13 +2,13 @@
   "person": {
     "name": "Gaby Zifferman",
     "shortName": "gabyzif",
-    "roles": [
-      "Senior Frontend Developer",
-      "Multimedia Designer",
-      "AI Enthusiast"
-    ],
+    "roles": ["Senior Frontend Developer", "Multimedia Designer", "AI Enthusiast"],
     "location": "Barcelona",
     "email": "",
+    "portrait": {
+      "src": "/media/gaby-2026.png",
+      "alt": "Portrait of Gaby Zifferman"
+    },
     "availability": "Available for selected frontend, interaction, and AI product work."
   },
   "navigation": [
@@ -51,16 +51,8 @@
       "slug": "concepts-ia",
       "name": "Concepts IA",
       "description": "A responsive AI education platform built with Next.js, TypeScript, and Vercel. Designed in Figma, the project pairs an editorial learning experience with a considered interaction system for exploring AI concepts.",
-      "techStack": [
-        "Next.js",
-        "React",
-        "TypeScript",
-        "CSS Modules",
-        "SWR",
-        "Vercel",
-        "Figma"
-      ],
-      "liveLink": "https://concepts-ia-gabyzif.vercel.app/",
+      "techStack": ["Next.js", "React", "TypeScript", "CSS Modules", "SWR", "Vercel", "Figma"],
+      "liveLink": "https://concepts-ia-fe.vercel.app/",
       "repoLinks": [
         {
           "label": "Frontend",
@@ -74,6 +66,7 @@
       "media": {
         "type": "video",
         "src": "/media/concepts-ia.mp4",
+        "poster": "/media/concepts-ia-poster.png",
         "alt": "Concepts IA responsive AI education platform preview"
       },
       "size": "large",
@@ -106,6 +99,7 @@
       "media": {
         "type": "video",
         "src": "/media/horizontal-media-rail.webm",
+        "poster": "/media/horizontal-media-rail-poster.png",
         "alt": "Horizontal Media Rail keyboard navigation preview"
       },
       "size": "medium",
@@ -142,26 +136,20 @@
       },
       "size": "large",
       "align": "left",
-      "status": "published"
+      "status": "work-in-progress"
     },
     {
       "number": "04",
       "slug": "salsa-arg",
       "name": "Salsa ARG",
       "description": "A Shopify-powered ecommerce experience built with Next.js for Salsa ARG. The project brings product storytelling, responsive shopping flows, and a polished frontend layer together around a fashion retail experience.",
-      "techStack": [
-        "Next.js",
-        "React",
-        "Shopify",
-        "E-commerce",
-        "CSS",
-        "Vercel"
-      ],
+      "techStack": ["Next.js", "React", "Shopify", "E-commerce", "CSS", "Vercel"],
       "liveLink": "https://salsasite.vercel.app/",
       "repoLinks": [],
       "media": {
         "type": "video",
         "src": "/media/salsa-arg.webm",
+        "poster": "/media/salsa-arg-poster.png",
         "alt": "Salsa ARG ecommerce storefront preview"
       },
       "size": "medium",
@@ -173,12 +161,7 @@
       "slug": "monogram-challenge",
       "name": "Monogram Challenge",
       "description": "A focused Next.js frontend challenge exploring a polished monogram-led web experience. The build emphasizes responsive composition, clean interaction details, and a tight visual system around a compact brand moment.",
-      "techStack": [
-        "Next.js",
-        "React",
-        "CSS",
-        "Vercel"
-      ],
+      "techStack": ["Next.js", "React", "CSS", "Vercel"],
       "liveLink": "https://challenge-monogram.vercel.app/",
       "repoLinks": [
         {

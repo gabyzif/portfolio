@@ -28,6 +28,14 @@ export default function AboutPage() {
           ))}
         </div>
         <aside className="about-details" aria-label="Working areas">
+          <figure className="about-portrait">
+            <img
+              alt={portfolio.person.portrait.alt}
+              decoding="async"
+              loading="lazy"
+              src={portfolio.person.portrait.src}
+            />
+          </figure>
           <span>{portfolio.person.location}</span>
           <ul>
             {portfolio.about.details.map((detail) => (
